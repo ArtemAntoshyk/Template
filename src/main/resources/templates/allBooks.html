@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Books</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .book-card img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .book-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 8px 0;
+        }
+
+        .book-link a {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            background: #3498db;
+            color: #fff;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: background 0.2s ease;
+        }
+
+        .book-link a:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+<body>
+<div class="books-grid">
+    <div class="book-card" th:each="book : ${books.entrySet()}">
+        <img th:src="${book.value.imageURL}" th:alt="${book.value.title}">
+        <p class="book-title" th:text="${book.value.title}"></p>
+        <div class="book-link">
+            <a th:href="@{/details/{id}(id=${book.key})}">Більше інформації...</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

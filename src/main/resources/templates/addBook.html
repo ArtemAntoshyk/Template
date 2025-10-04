@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <form action="/add" method="post" th:object="${book}">
+        <p>Title: <input type="text" th:field="${book.title}"></p>
+        <p>Image URL: <input type="text" th:field="${book.imageURL}"></p>
+        <p>Author: <input type="text" th:field="${book.author}"></p>
+        <p>Year: <input type="number" th:field="${book.year}"></p>
+        <input type="submit" value="ADD BOOK">
+    </form>
+</body>
+</html>
